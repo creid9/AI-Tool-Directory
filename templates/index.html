@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campbell's AI Tools</title>
+  <style>
+    :root {
+      --navy:   #1B4F72;
+      --blue:   #2980B9;
+      --teal:   #148F77;
+      --bg:     #EFF3F7;
+      --card:   #FFFFFF;
+      --border: #D0DAE4;
+      --text:   #1C2833;
+      --muted:  #7F8C8D;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── Main Layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Category Section ── */
+    .category {
+      margin-bottom: 52px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .category-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .category-icon.career       { background: #D6EAF8; color: #1A5276; }
+    .category-icon.organization { background: #D5F5E3; color: #1D6A39; }
+    .category-icon.life         { background: #FDEBD0; color: #784212; }
+
+    .category-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .category-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .category-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    /* ── Tool Grid ── */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Tool Card ── */
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+
+    .tool-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+
+    .tool-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .tool-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      width: fit-content;
+    }
+
+    .tool-btn.primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .tool-btn.primary:hover { background: #1f6aa5; }
+
+    /* ── Coming Soon Card ── */
+    .tool-card.coming-soon {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .tool-card.coming-soon .tool-btn {
+      background: var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: #D6EAF8;
+      color: var(--blue);
+      width: fit-content;
+    }
+
+    .badge.soon {
+      background: #F4F6F7;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Campbell's AI Tools</h1>
+    <p>A collection of personal AI-powered tools built with Claude</p>
+  </header>
+
+  <main>
+
+    <!-- ── Career ─────────────────────────────────────────── -->
+    <section class="category">
+      <div class="category-header">
+        <div class="category-icon career">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><path d="M2 12h20"/></svg>
+        </div>
+        <span class="category-title">Career</span>
+        <span class="category-count">1 tool</span>
+      </div>
+
+      <div class="tool-grid">
+
+        <div class="tool-card">
+          <span class="badge">Live</span>
+          <div class="tool-name">Resume &amp; Cover Letter Builder</div>
+          <div class="tool-desc">
+            Paste a job description and get a tailored, ATS-optimized resume and cover letter
+            in your own voice — ready to download as Word docs.
+          </div>
+          <a class="tool-btn primary" href="http://localhost:5001" target="_blank">
+            Open Tool →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Organization ───────────────────────────────────── -->
+    <section class="category">
+      <div class="category-header">
+        <div class="category-icon organization">
+          <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <span class="category-title">Organization</span>
+        <span class="category-count">0 tools</span>
+      </div>
+
+      <div class="tool-grid">
+
+        <div class="tool-card coming-soon">
+          <span class="badge soon">Coming Soon</span>
+          <div class="tool-name">Tool Name</div>
+          <div class="tool-desc">Short description of what this tool does.</div>
+          <a class="tool-btn" href="#">Open Tool →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Life Optimization ──────────────────────────────── -->
+    <section class="category">
+      <div class="category-header">
+        <div class="category-icon life">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <span class="category-title">Life Optimization</span>
+        <span class="category-count">0 tools</span>
+      </div>
+
+      <div class="tool-grid">
+
+        <div class="tool-card coming-soon">
+          <span class="badge soon">Coming Soon</span>
+          <div class="tool-name">Tool Name</div>
+          <div class="tool-desc">Short description of what this tool does.</div>
+          <a class="tool-btn" href="#">Open Tool →</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
